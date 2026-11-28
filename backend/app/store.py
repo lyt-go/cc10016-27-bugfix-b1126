@@ -14,6 +14,10 @@ class Store:
         self._tables: dict[str, list[dict[str, Any]]] = {
             name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
         }
+        # 登记公布台账：记录每一份实际受理的普查依据及其采用范围。
+        self.publication_ledger: list[dict[str, Any]] = []
+        # 普查复核清单（待办）：登记组把复核结果回写到这里。
+        self.review_todos: list[dict[str, Any]] = []
 
     def module_names(self) -> list[str]:
         return sorted(self._tables)

@@ -74,8 +74,8 @@
       <form class="modal" @submit.prevent="submitCreate">
         <h3>登记{{ meta.entity }}</h3>
         <label v-for="field in meta.fields" :key="field" class="create-field">
-          <span>{{ field }}</span>
-          <input v-model="createValues[field]" :data-testid="`create-${field}`" required />
+          <span>{{ field }}{{ isRequired(field) ? '' : '（选填）' }}</span>
+          <input v-model="createValues[field]" :data-testid="`create-${field}`" :required="isRequired(field)" />
         </label>
         <div class="page-actions">
           <button class="btn" type="button" @click="showCreate = false">取消</button>
@@ -148,6 +148,11 @@ function openCreate() {
   createValues.value = Object.fromEntries(meta.fields.map((field) => [field, '']))
   errorMessage.value = ''
   showCreate.value = true
+}
+
+function isRequired(field: string): boolean {
+  // 模块显式声明了 requiredFields 时以它为准，否则保持全字段必填的旧约定。
+  return meta.requiredFields ? meta.requiredFields.includes(field) : true
 }
 
 async function submitCreate() {

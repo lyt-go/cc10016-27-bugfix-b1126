@@ -18,6 +18,8 @@ export type ModuleMeta = {
   actions: string[]
   actionTargets: Record<string, string>
   metrics: string[]
+  // 登记表单中真正必填的字段；缺省时沿用「全部字段必填」的旧行为。
+  requiredFields?: string[]
 }
 
 export type PageResult = {
